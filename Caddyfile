@@ -1,0 +1,39 @@
+# TalentGPT v2 — Caddy reverse proxy.
+#
+# Automatic HTTPS via Let's Encrypt for {$DOMAIN}.
+# Users get a real 🔒 lock icon with no security warnings.
+
+{
+	email {$ACME_EMAIL}
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Long-lived SSE streams must not be buffered by a proxy.
+	@chat path /api/chat
+	reverse_proxy @chat backend:3000 {
+		flush_interval -1
+		transport http {
+			read_timeout 130s
+			write_timeout 130s
+		}
+	}
+
+	reverse_proxy backend:3000
+
+	log {
+		output stdout
+		format console
+	}
+}

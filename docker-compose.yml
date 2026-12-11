@@ -1,0 +1,139 @@
+# TalentGPT v2 — development / single-host stack.
+#
+#   cp .env.example .env      # add a free provider key (or leave demo enabled)
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# Only the backend publishes a port here. The RAG service stays on the
+# internal network. For HTTPS with Caddy, use docker-compose.prod.yml.
+
+name: talentgpt-v2
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: talentgpt-backend:dev
+    init: true
+    depends_on:
+      rag-service:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: "3000"
+      DATA_DIR: /app/data
+      DB_PATH: /app/data/talentgpt.db
+      RAG_SERVICE_URL: http://rag-service:8000
+      RAG_MODE: python
+      DEMO_MODE: ${DEMO_MODE:-false}
+      JWT_SECRET: ${JWT_SECRET:-local-docker-only-secret-please-replace-before-deploying}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      LLM_PROVIDERS: ${LLM_PROVIDERS:-groq,gemini,openrouter,demo}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      LLM_REQUEST_TIMEOUT_MS: ${LLM_REQUEST_TIMEOUT_MS:-30000}
+      LLM_RETRY_ATTEMPTS: ${LLM_RETRY_ATTEMPTS:-2}
+      LLM_CIRCUIT_FAILURES: ${LLM_CIRCUIT_FAILURES:-3}
+      LLM_CIRCUIT_COOLDOWN_MS: ${LLM_CIRCUIT_COOLDOWN_MS:-60000}
+      DAILY_USER_MESSAGE_LIMIT: ${DAILY_USER_MESSAGE_LIMIT:-30}
+      CHAT_CONCURRENCY: ${CHAT_CONCURRENCY:-2}
+      CHAT_QUEUE_SIZE: ${CHAT_QUEUE_SIZE:-12}
+      CHAT_QUEUE_TIMEOUT_MS: ${CHAT_QUEUE_TIMEOUT_MS:-45000}
+      CACHE_TTL_MS: ${CACHE_TTL_MS:-300000}
+      PROMPT_CACHE_TTL_MS: ${PROMPT_CACHE_TTL_MS:-60000}
+      REQUIRE_CONSENT: ${REQUIRE_CONSENT:-true}
+      CONSENT_VERSION: ${CONSENT_VERSION:-2026-12-05}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      HCAPTCHA_SITE_KEY: ${HCAPTCHA_SITE_KEY:-}
+      HCAPTCHA_SECRET_KEY: ${HCAPTCHA_SECRET_KEY:-}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      BYOK_ENABLED: ${BYOK_ENABLED:-false}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-120}
+      CHAT_RATE_LIMIT_MAX: ${CHAT_RATE_LIMIT_MAX:-10}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-30}
+      AGENT_MAX_ITERATIONS: ${AGENT_MAX_ITERATIONS:-5}
+      AGENT_TIMEOUT_MS: ${AGENT_TIMEOUT_MS:-120000}
+      MAX_HISTORY_MESSAGES: ${MAX_HISTORY_MESSAGES:-20}
+      MAX_HISTORY_CHARS: ${MAX_HISTORY_CHARS:-12000}
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - backend-data:/app/data
+    networks:
+      - backend-net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 768m
+    cpus: 1.0
+
+  rag-service:
+    build:
+      context: .
+      dockerfile: rag-service/Dockerfile
+    image: talentgpt-rag:dev
+    init: true
+    environment:
+      RAG_DATA_DIR: /data/rag
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - rag-data:/data/rag
+    networks:
+      - backend-net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 1g
+    cpus: 1.0
+
+networks:
+  backend-net:
+    driver: bridge
+
+volumes:
+  backend-data:
+  rag-data:

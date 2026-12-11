@@ -1,0 +1,30 @@
+Priya Sharma
+Bengaluru, India | priya.sharma@example.com | +91 98765 43210
+
+SUMMARY
+Software engineer with 5 years of experience building Python and JavaScript web services, data pipelines and internal tools. Comfortable owning a feature from design through production.
+
+SKILLS
+Python, JavaScript, TypeScript, React, Node.js, FastAPI, SQL, PostgreSQL, Redis, Docker, Kubernetes, AWS, CI/CD, unit testing, system design, machine learning
+
+EXPERIENCE
+Senior Software Engineer, Acme Cloud (2022-2025)
+- Built Python microservices handling 2 million requests per day with 99.95% availability.
+- Reduced p95 API latency by 38 percent using Redis caching, query tuning and connection pooling.
+- Led a team of four engineers to launch a REST API used by 120 enterprise customers.
+- Introduced CI/CD checks and unit testing that cut production incidents by 25 percent.
+
+Software Engineer, Nimbus Labs (2020-2022)
+- Migrated a monolithic Django app to three FastAPI services with zero downtime.
+- Built a React dashboard that reduced support ticket resolution time by 30 percent.
+- Automated weekly data reports with Python and SQL, saving 12 hours per week.
+
+PROJECTS
+Interview Coach — a RAG application using FAISS, TF-IDF, LangChain and the Claude API. It indexes resumes, retrieves relevant chunks and coaches candidates with nine agent tools.
+Log Sentinel — a log analytics tool using Python, Kafka and Elasticsearch that processes 50 GB per day.
+
+EDUCATION
+B.Tech in Computer Science, National Institute of Technology, 2020
+
+CERTIFICATIONS
+AWS Certified Solutions Architect - Associate

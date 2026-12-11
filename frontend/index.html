@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0912" />
+    <meta
+      name="description"
+      content="TalentGPT is an agentic interview coach that researches companies, grounds answers in your resume, runs mock interviews and builds a preparation plan."
+    />
+    <title>TalentGPT — Agentic interview coach</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Cpath d='M16 6l2.6 6.4L25 15l-6.4 2.6L16 24l-2.6-6.4L7 15l6.4-2.6z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-violet"></span>
+      <span class="orb orb-indigo"></span>
+      <span class="orb orb-mint"></span>
+      <span class="grid"></span>
+    </div>
+
+    <!-- ============================== AUTH ============================== -->
+    <section id="auth-view" class="auth-view">
+      <div class="auth-brand">
+        <a class="wordmark" href="/" aria-label="TalentGPT home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.8l2.3 6.1 6.1 2.3-6.1 2.3L12 19.6l-2.3-6.1-6.1-2.3 6.1-2.3L12 2.8z" fill="currentColor" />
+              <circle cx="19" cy="5" r="1.7" fill="currentColor" opacity=".65" />
+            </svg>
+          </span>
+          <span>Talent<span class="wordmark-accent">GPT</span></span>
+        </a>
+
+        <div class="auth-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Agentic interview studio</p>
+          <h1>Walk in already<br /><em>interview-ready.</em></h1>
+          <p class="lede">
+            Nine specialist tools, one coach. TalentGPT reads your resume, researches the company,
+            runs realistic mock rounds and turns every weak answer into a plan you can actually follow.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon" aria-hidden="true">01</span>
+              <div><strong>Grounded in your resume</strong><span>Answers cite your real projects — never invented experience.</span></div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">02</span>
+              <div><strong>Tools you can watch</strong><span>See every retrieval, research call and latency in the live trace.</span></div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">03</span>
+              <div><strong>A plan that remembers</strong><span>Study checklists and weakness trends persist between sessions.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="auth-quote">
+          <blockquote>
+            “It found the gap between what my resume said and what interviewers actually asked — then built the week around it.”
+          </blockquote>
+          <figcaption><span class="avatar-initials">PS</span> Priya S. · Senior backend engineer</figcaption>
+        </figure>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <p class="eyebrow">Your workspace</p>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Sign in to pick up where your preparation left off.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <label class="field">
+              <span>Email</span>
+              <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required />
+            </label>
+            <p class="field-hint" id="auth-hint">Use at least 8 characters. Passwords are hashed with bcrypt.</p>
+            <label class="consent-row" id="consent-row" hidden>
+              <input id="auth-consent" type="checkbox" />
+              <span>I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy &amp; data notice</a> and understand my resume is used only to answer me.</span>
+            </label>
+            <div id="captcha-container" class="captcha-container" hidden></div>
+            <p class="form-error" id="auth-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-block" id="auth-submit" type="submit">
+              <span>Sign in</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+
+          <div class="auth-divider"><span>or explore first</span></div>
+          <p class="auth-demo" id="auth-mode-note">
+            <span class="status-dot"></span> <span id="auth-mode-text">Checking demo mode…</span>
+          </p>
+          <button class="btn btn-ghost btn-block demo-button" id="demo-button" type="button" hidden>
+            Enter the demo workspace
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="auth-fineprint">No live provider key needed in demo mode. Your resume stays in this deployment's database.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== APP ============================== -->
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-head">
+          <a class="wordmark wordmark-sm" href="/" aria-label="TalentGPT home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.8l2.3 6.1 6.1 2.3-6.1 2.3L12 19.6l-2.3-6.1-6.1-2.3 6.1-2.3L12 2.8z" fill="currentColor" />
+                <circle cx="19" cy="5" r="1.7" fill="currentColor" opacity=".65" />
+              </svg>
+            </span>
+            <span>Talent<span class="wordmark-accent">GPT</span></span>
+          </a>
+          <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          <button class="nav-item is-active" data-view="chat" aria-current="page">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5.5A2.5 2.5 0 016 3h8a2.5 2.5 0 012.5 2.5v6A2.5 2.5 0 0114 14H9l-4 3v-3H6a2.5 2.5 0 01-2.5-2.5v-6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Coach</span>
+            <span class="nav-badge" id="nav-chat-badge">Live</span>
+          </button>
+          <button class="nav-item" data-view="plan">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 8h14M7 2.5v3M13 2.5v3M6.5 11.5l1.7 1.7 3.3-3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Study plan</span>
+            <span class="nav-count" id="nav-plan-count" hidden>0</span>
+          </button>
+          <button class="nav-item" data-view="weakness">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16V9M7.7 16V5M12.3 16v-4M17 16V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.5 16h15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/></svg>
+            <span>Weaknesses</span>
+            <span class="nav-count" id="nav-weakness-count" hidden>0</span>
+          </button>
+        </nav>
+
+        <section class="resume-card" aria-labelledby="resume-heading">
+          <div class="resume-head">
+            <h2 id="resume-heading">Your resume</h2>
+            <span class="resume-state" id="resume-state"><span class="status-dot"></span> Not uploaded</span>
+          </div>
+          <div id="resume-content"></div>
+          <input id="resume-input" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden />
+        </section>
+
+        <div class="sidebar-foot">
+          <div class="mode-row">
+            <span class="pill pill-quiet" id="sidebar-mode"><span class="status-dot"></span> Demo</span>
+            <span class="tiny" id="sidebar-model">TalentGPT v2</span>
+          </div>
+          <button class="sidebar-link" id="privacy-link" type="button">Privacy &amp; data</button>
+          <div class="user-row">
+            <span class="avatar-initials" id="user-avatar">?</span>
+            <div class="user-meta"><strong id="user-email">—</strong><span>Signed in</span></div>
+            <button class="icon-btn" id="logout-button" aria-label="Sign out" title="Sign out">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M8 3.5H5.5A1.5 1.5 0 004 5v10a1.5 1.5 0 001.5 1.5H8M12.5 6.5L16 10l-3.5 3.5M16 10H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="scrim" id="sidebar-scrim" hidden></div>
+
+      <main class="main" id="main-content">
+        <header class="topbar">
+          <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="topbar-title">
+            <p class="eyebrow" id="view-eyebrow">Workspace</p>
+            <h1 id="view-title">Interview coach</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="pill" id="mode-pill"><span class="status-dot"></span> Demo mode</span>
+            <span class="pill pill-quiet" id="quota-pill" title="Daily free message allowance">30 / 30 left</span>
+            <button class="icon-btn" id="settings-button" aria-label="Settings and privacy" title="Settings and privacy">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.8v2M10 15.2v2M2.8 10h2M15.2 10h2M5 5l1.4 1.4M13.6 13.6L15 15M15 5l-1.4 1.4M6.4 13.6L5 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="new-chat">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              New chat
+            </button>
+            <button class="btn btn-ghost btn-sm trace-toggle" id="trace-toggle" aria-controls="trace-panel" aria-expanded="false">
+              Trace <span class="count-badge" id="trace-badge">0</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="view chat-view" id="chat-view" aria-label="Interview coach chat">
+          <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text"></div>
+
+          <div class="composer-wrap">
+            <div class="quick-chips" id="quick-chips" aria-label="Suggested prompts">
+              <button type="button" data-prompt="Research Google for me and tell me their interview style">Research Google</button>
+              <button type="button" data-prompt="Make me a 7 day study plan for a backend engineer role at Amazon">7-day study plan</button>
+              <button type="button" data-prompt="Run an ATS scan on my resume against this job description: We need Python, SQL, Docker, Kubernetes, AWS, system design, unit testing and strong communication skills.">ATS scan</button>
+              <button type="button" data-prompt="Run a mock interview for a senior backend engineer role at Microsoft">Mock interview</button>
+              <button type="button" data-prompt="Give me feedback on my answer: We worked on a project and did a lot of things. It was kind of hard but we made changes and it got better.">Critique an answer</button>
+              <button type="button" data-prompt="What salary should I negotiate for a senior data scientist role at Google?">Salary check</button>
+            </div>
+
+            <form class="composer" id="composer">
+              <textarea
+                id="composer-input"
+                rows="1"
+                maxlength="8000"
+                placeholder="Ask about a company, your resume, salary, or run a mock interview…"
+                aria-label="Message TalentGPT"
+              ></textarea>
+              <div class="composer-actions">
+                <button class="stop-button" id="stop-button" type="button" hidden>Stop</button>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10l14-6-4.5 12-3-5.2L3 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 10.8L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </form>
+            <div class="composer-meta">
+              <span id="composer-status"><span class="status-dot"></span> Your provider chooses the tools · max 5 passes</span>
+              <span id="char-count">0 / 8000</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="view scroll-view" id="plan-view" aria-label="Study plan" hidden>
+          <div class="view-inner" id="plan-content"></div>
+        </section>
+
+        <section class="view scroll-view" id="weakness-view" aria-label="Weakness dashboard" hidden>
+          <div class="view-inner" id="weakness-content"></div>
+        </section>
+      </main>
+
+      <aside class="trace-panel" id="trace-panel" aria-label="Live tool trace">
+        <header class="trace-head">
+          <div>
+            <p class="eyebrow"><span class="pulse-dot"></span> Live</p>
+            <h2>Tool trace</h2>
+          </div>
+          <button class="btn btn-ghost btn-xs" id="trace-clear">Clear</button>
+        </header>
+        <div class="trace-stats">
+          <div><strong id="trace-count">0</strong><span>calls</span></div>
+          <div><strong id="trace-latency">0ms</strong><span>total</span></div>
+          <div><strong id="trace-pass">—</strong><span>pass</span></div>
+        </div>
+        <div class="trace-switches" id="trace-switches" hidden></div>
+        <div class="trace-list" id="trace-list"></div>
+        <footer class="trace-foot">
+          <span class="status-dot"></span>
+          <span>Tool calls stream here as your AI provider makes them. Results are real.</span>
+        </footer>
+      </aside>
+      <div class="scrim scrim-trace" id="trace-scrim" hidden></div>
+    </div>
+
+    <!-- ============================== CONSENT ============================== -->
+    <section class="modal" id="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
+      <div class="modal-card">
+        <p class="eyebrow">Before we start</p>
+        <h2 id="consent-title">Your data, in plain language</h2>
+        <p>TalentGPT stores your email, resume text, chat history, study plans and weakness scores in its own database so the coach can help you across sessions. Resume chunks are sent to your configured AI provider only when a tool needs them.</p>
+        <ul class="consent-list">
+          <li>We never sell your data or use it to train a public model.</li>
+          <li>API keys you add are encrypted at rest and never shown again.</li>
+          <li>You can delete your resume, history or entire account at any time.</li>
+        </ul>
+        <p class="tiny">Read the full <a href="/privacy.html" target="_blank" rel="noopener">Privacy &amp; data notice</a>.</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="consent-accept" type="button">I understand and agree</button>
+          <button class="btn btn-ghost" id="consent-decline" type="button">Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SETTINGS ============================== -->
+    <section class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2 id="settings-title">Settings &amp; privacy</h2>
+          </div>
+          <button class="icon-btn" id="settings-close" aria-label="Close settings">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <section class="settings-section">
+          <h3>Bring your own key</h3>
+          <p class="tiny">Use your own provider key for this account. Keys are encrypted with AES-256-GCM, never returned to the browser, and used only for your requests. Leave a field empty to keep using the shared free chain.</p>
+          <div id="byok-list" class="byok-list"></div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Privacy</h3>
+          <p class="tiny">Download-free privacy summary and your controls.</p>
+          <div class="settings-actions">
+            <a class="btn btn-ghost btn-sm" href="/privacy.html" target="_blank" rel="noopener">Open privacy notice</a>
+            <button class="btn btn-ghost btn-sm" id="settings-clear-history" type="button">Delete chat history</button>
+          </div>
+        </section>
+
+        <section class="settings-section danger">
+          <h3>Delete account</h3>
+          <p class="tiny">This removes your account, resume index, chats, plans and weakness history. It cannot be undone.</p>
+          <div class="settings-actions">
+            <input id="delete-account-password" type="password" autocomplete="current-password" placeholder="Confirm password" />
+            <button class="btn btn-danger btn-sm" id="delete-account-button" type="button">Delete everything</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="toast-stack" id="toast-stack" aria-live="assertive" aria-atomic="true"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

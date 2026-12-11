@@ -1,0 +1,91 @@
+{
+  "defaultOrder": ["groq", "gemini", "openrouter", "demo"],
+  "requestTimeoutMs": 30000,
+  "retry": {
+    "attemptsPerProvider": 2,
+    "backoffMs": 600,
+    "maxBackoffMs": 5000
+  },
+  "circuitBreaker": {
+    "failureThreshold": 3,
+    "cooldownMs": 60000
+  },
+  "providers": {
+    "groq": {
+      "type": "openaiCompatible",
+      "label": "Groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": "GROQ_API_KEY",
+      "modelEnv": "GROQ_MODEL",
+      "defaultModel": "openai/gpt-oss-20b",
+      "baseUrlEnv": "GROQ_BASE_URL",
+      "maxOutputTokens": 2048,
+      "streamUsage": true,
+      "freeTier": "Free tier with daily token and request limits. Check the Groq console for current quotas.",
+      "keyUrl": "https://console.groq.com/keys"
+    },
+    "gemini": {
+      "type": "gemini",
+      "label": "Google Gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "modelEnv": "GEMINI_MODEL",
+      "defaultModel": "gemini-2.5-flash",
+      "baseUrlEnv": "GEMINI_BASE_URL",
+      "maxOutputTokens": 2048,
+      "freeTier": "Free tier with per-minute and per-day request limits. Check Google AI Studio for current quotas.",
+      "keyUrl": "https://aistudio.google.com/app/apikey"
+    },
+    "openrouter": {
+      "type": "openaiCompatible",
+      "label": "OpenRouter",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "modelEnv": "OPENROUTER_MODEL",
+      "defaultModel": "meta-llama/llama-3.3-70b-instruct:free",
+      "baseUrlEnv": "OPENROUTER_BASE_URL",
+      "maxOutputTokens": 2048,
+      "streamUsage": true,
+      "extraHeaders": {
+        "HTTP-Referer": "https://github.com/talentgpt",
+        "X-Title": "TalentGPT"
+      },
+      "freeTier": "Free models are rate-limited and can change without notice. Check OpenRouter for current availability.",
+      "keyUrl": "https://openrouter.ai/keys"
+    },
+    "ollama": {
+      "type": "openaiCompatible",
+      "label": "Ollama (self-hosted)",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "apiKeyEnv": "",
+      "modelEnv": "OLLAMA_MODEL",
+      "defaultModel": "llama3.1:8b",
+      "baseUrlEnv": "OLLAMA_BASE_URL",
+      "maxOutputTokens": 2048,
+      "streamUsage": false,
+      "requiresApiKey": false,
+      "freeTier": "Self-hosted and free; quality and speed depend on your hardware and model.",
+      "keyUrl": "https://ollama.com/download"
+    },
+    "anthropic": {
+      "type": "anthropic",
+      "label": "Anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "modelEnv": "ANTHROPIC_MODEL",
+      "defaultModel": "claude-sonnet-4-5",
+      "baseUrlEnv": "ANTHROPIC_BASE_URL",
+      "maxOutputTokens": 2048,
+      "freeTier": "Paid provider. Optional; not part of the default free chain.",
+      "keyUrl": "https://console.anthropic.com/settings/keys"
+    },
+    "demo": {
+      "type": "demo",
+      "label": "Demo (deterministic)",
+      "defaultModel": "demo-agent",
+      "maxOutputTokens": 2048,
+      "requiresApiKey": false,
+      "freeTier": "No API key required. Runs the real tools and composes a deterministic answer; not a live language model."
+    }
+  }
+}

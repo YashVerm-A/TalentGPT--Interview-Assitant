@@ -1,0 +1,15 @@
+We are hiring a Senior Software Engineer to build reliable, scalable backend services.
+
+Required:
+- 4+ years of experience with Python and JavaScript
+- Strong knowledge of REST APIs, SQL, PostgreSQL and Redis
+- Experience with Docker, Kubernetes and AWS
+- CI/CD, unit testing and system design
+- Excellent communication and problem-solving skills
+
+Nice to have:
+- React or TypeScript
+- Machine learning or data visualization experience
+- Experience mentoring engineers
+
+You will design distributed systems, improve API latency, mentor a small team and partner with product managers.

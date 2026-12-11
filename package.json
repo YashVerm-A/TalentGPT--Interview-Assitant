@@ -1,0 +1,34 @@
+{
+  "name": "talentgpt-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TalentGPT v2 — an agentic AI interview-preparation platform powered by Claude tool use, RAG, FAISS and TF-IDF.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "setup": "npm install && npm run setup:rag",
+    "setup:rag": "python3 -m pip install -r rag-service/requirements.txt",
+    "dev": "concurrently -k -n api,rag -c magenta,cyan \"npm run dev --workspace backend\" \"npm run dev:rag\"",
+    "dev:api": "npm run dev --workspace backend",
+    "dev:rag": "python3 -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 --app-dir rag-service",
+    "start": "npm run start --workspace backend",
+    "demo": "cross-env DEMO_MODE=true concurrently -k -n api,rag -c magenta,cyan \"npm run dev --workspace backend\" \"npm run dev:rag\"",
+    "demo:js": "cross-env DEMO_MODE=true RAG_MODE=js npm run dev:api",
+    "test": "npm run test:backend && npm run test:rag",
+    "test:backend": "npm run test --workspace backend",
+    "test:rag": "python3 -m pytest rag-service/tests -q",
+    "smoke": "node scripts/demo-smoke.mjs",
+    "lint": "npm run lint --workspace backend",
+    "format": "npm run format --workspace backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0"
+  }
+}

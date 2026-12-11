@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy &amp; data notice · TalentGPT</title>
+    <meta
+      name="description"
+      content="What TalentGPT stores, which AI providers receive your resume text, and how to delete your data."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Cpath d='M16 6l2.6 6.4L25 15l-6.4 2.6L16 24l-2.6-6.4L7 15l6.4-2.6z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      body {
+        overflow-y: auto;
+      }
+      .doc-page {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 22px 90px;
+      }
+      .doc-page h1 {
+        font-family: var(--display);
+        font-size: clamp(30px, 5vw, 44px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        margin: 4px 0 10px;
+      }
+      .doc-page h2 {
+        font-size: 17px;
+        margin: 34px 0 8px;
+        color: var(--text);
+      }
+      .doc-page p,
+      .doc-page li {
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.7;
+      }
+      .doc-page li + li {
+        margin-top: 6px;
+      }
+      .doc-page a {
+        color: var(--violet-soft);
+      }
+      .doc-page .doc-meta {
+        color: var(--faint);
+        font-size: 11px;
+      }
+      .doc-page .doc-card {
+        margin-top: 26px;
+        padding: 18px 20px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        background: rgba(24, 20, 38, 0.7);
+      }
+      .doc-page .doc-card p {
+        margin: 0;
+      }
+      .doc-page .doc-back {
+        display: inline-flex;
+        margin-top: 34px;
+      }
+    </style>
+  </head>
+  <body class="doc-body">
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+
+    <main class="doc-page">
+      <p class="eyebrow">Privacy &amp; data</p>
+      <h1>Your data, in plain language</h1>
+      <p class="doc-meta">Last updated 5 December 2026 · Applies to this TalentGPT deployment.</p>
+
+      <div class="doc-card">
+        <p>
+          <strong>Short version:</strong> TalentGPT stores your account, resume text, chats, study
+          plans and coaching scores so the coach can remember your progress. It sends only the text a
+          tool needs to the AI provider you (or the operator) configured. It never sells your data
+          and does not use it to train a public model.
+        </p>
+      </div>
+
+      <h2>What is stored</h2>
+      <ul>
+        <li>Email address and a bcrypt password hash. Plain passwords are never stored.</li>
+        <li>The text extracted from your uploaded resume, plus searchable chunks of that text.</li>
+        <li>Chat messages, tool calls, agent metadata and AI provider/model names.</li>
+        <li>Study plans, weakness scores, consent timestamps and daily usage counters.</li>
+        <li>Optional personal API keys, encrypted with AES-256-GCM at rest.</li>
+      </ul>
+
+      <h2>What leaves the server</h2>
+      <p>
+        When you ask a question, the conversation context and the inputs required by each tool are
+        sent to the configured AI provider so it can pick tools and write an answer. Resume chunks
+        are included only when a retrieval tool needs them. Provider names and models are visible in
+        the status bar and tool trace. The operator of this deployment chooses which providers are
+        in the chain and may add personal keys through Settings.
+      </p>
+
+      <h2>API keys</h2>
+      <p>
+        Personal keys are encrypted before they touch the database and are never returned to the
+        browser after saving, logged, or included in traces. They are decrypted only in memory for
+        your own requests. Removing a key deletes the stored ciphertext immediately.
+      </p>
+
+      <h2>Retention and deletion</h2>
+      <ul>
+        <li>Resume: delete it from the Resume panel at any time; the index is removed with it.</li>
+        <li>Chat history: delete it from Settings, or start a new chat to keep a clean thread.</li>
+        <li>
+          Account: Settings → Delete account removes your account, resume index, chats, plans,
+          weakness history, stored keys and sessions.
+        </li>
+      </ul>
+
+      <h2>Safety limits</h2>
+      <p>
+        To keep a free public deployment usable, requests are rate limited per IP and per user,
+        queued while capacity is busy, cached briefly when a prompt repeats, and capped at a daily
+        message allowance shown in the status bar. Uploads are limited by type and size. These
+        limits protect the service; they do not change who can read your data.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        Depending on this deployment's configuration, requests may go to Groq, Google Gemini,
+        OpenRouter, Anthropic, a self-hosted Ollama instance, or the built-in demo provider. Each
+        external provider has its own terms and privacy policy. Check the operator's environment
+        configuration to see which providers are active.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        TalentGPT uses browser storage for your login token only. It does not set advertising
+        cookies or run third-party analytics scripts. Optional CAPTCHA widgets load only when the
+        operator enables them for registration.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or deletion requests: contact the operator of this deployment. If you self-host
+        TalentGPT, update this page with your own contact details before going public.
+      </p>
+
+      <a class="btn btn-ghost doc-back" href="/">← Back to TalentGPT</a>
+    </main>
+  </body>
+</html>
